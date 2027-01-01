@@ -16,4 +16,6 @@ npm run build && npm start
 - `lib/store.ts` : sauvegarde dans le navigateur (`localStorage`).
 - `app/api/extrait/[id]` : récupère un lien d'extrait Deezer frais, car ces liens expirent.
 
+`vercel.json` fait tourner le serveur à Paris : depuis les États-Unis, Deezer ne fournit pas certains extraits.
+
 Les extraits demandent une connexion internet. Avant une mise en ligne publique, vérifie les conditions d'utilisation de l'API Deezer.
