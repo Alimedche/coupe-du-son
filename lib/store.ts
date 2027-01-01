@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { songExists } from "./songs";
+import { song, songExists } from "./songs";
 import type { Mode, Tournament } from "./tournament";
 
 export type Trophy = {
@@ -33,8 +33,12 @@ const EMPTY: Save = { ready: false, current: {}, trophies: [], players: [], ownG
 let cache: Save | null = null;
 const listeners = new Set<() => void>();
 
+/** La chanson est-elle toujours au catalogue, et toujours dans l'année de ce tournoi ? */
+const belongs = (key: string, id: number) =>
+  songExists(id) && (key === "champions" || song(id).year === Number(key));
+
 const validTournament = (t: Tournament) =>
-  Array.isArray(t?.draw) && Array.isArray(t.matches) && t.draw.flat().every(songExists);
+  Array.isArray(t?.draw) && Array.isArray(t.matches) && t.draw.flat().every((id) => belongs(t.key, id));
 
 function load(): Save {
   try {
@@ -42,8 +46,8 @@ function load(): Save {
     return {
       ...raw,
       ready: true,
-      // Une chanson retirée du catalogue ne doit pas casser une ancienne sauvegarde.
-      trophies: raw.trophies.filter((t) => songExists(t.first) && songExists(t.second)),
+      // Une chanson retirée ou changée d'année ne doit pas casser une ancienne sauvegarde.
+      trophies: raw.trophies.filter((t) => belongs(t.key, t.first) && belongs(t.key, t.second)),
       current: Object.fromEntries(Object.entries(raw.current).filter(([, t]) => validTournament(t))),
     };
   } catch {
