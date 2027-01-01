@@ -151,6 +151,9 @@ progress::-moz-progress-bar { background: var(--sun); }
 .contender.loser { opacity: .55; }
 .vote { display: flex; flex-wrap: wrap; gap: .5rem; }
 .vote .btn { flex: 1; white-space: nowrap; }
+.vote small, .tie-btn small { display: block; font-weight: 400; line-height: 1.2; }
+.vote .btn, .tie-btn { line-height: 1.2; }
+.hint { position: relative; grid-column: 1 / -1; justify-self: center; text-align: center; background: var(--blue); padding: .25rem 1rem; }
 .middle { position: relative; align-self: center; display: grid; justify-items: center; gap: 1rem; text-align: center; }
 .circle { width: 128px; height: 128px; border-radius: 50%; border: 3px solid rgb(255 255 255 / .5); background: var(--blue); display: grid; place-items: center; font-size: 2rem; }
 .score { animation: score .35s ease-out; }

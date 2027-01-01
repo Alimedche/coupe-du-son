@@ -106,8 +106,12 @@ export function MatchView({
           <button className="btn" onClick={() => vote(key)}>Voter</button>
         ) : (
           <div className="vote">
-            <button className="btn" onClick={() => settle(key === "a" ? { sa: 2, sb: 1 } : { sa: 1, sb: 2 })}>Gagne 2-1</button>
-            <button className="btn ghost" onClick={() => settle(key === "a" ? { sa: 3, sb: 0 } : { sa: 0, sb: 3 })}>Écrase 3-0</button>
+            <button className="btn" onClick={() => settle(key === "a" ? { sa: 2, sb: 1 } : { sa: 1, sb: 2 })}>
+              Je préfère<small>gagne 2-1</small>
+            </button>
+            <button className="btn ghost" onClick={() => settle(key === "a" ? { sa: 3, sb: 0 } : { sa: 0, sb: 3 })}>
+              J’adore<small>écrase 3-0</small>
+            </button>
           </div>
         ))}
         {pens && (
@@ -132,8 +136,8 @@ export function MatchView({
         <div className="middle-text" aria-live="polite">
           {!result && party && <p className="turn">À {players[(first + votes.length) % players.length]} de voter</p>}
           {!result && !party && (
-            <button className="link" onClick={() => settle({ sa: 1, sb: 1 })}>
-              {knockout ? "Impossible de choisir : tirs au but" : "Match nul 1-1"}
+            <button className="btn ghost tie-btn" onClick={() => settle({ sa: 1, sb: 1 })}>
+              J’hésite<small>{knockout ? "tirs au but, au hasard" : "match nul 1-1"}</small>
             </button>
           )}
           {result && !pensOver && <p>Tirs au but…</p>}
@@ -146,6 +150,15 @@ export function MatchView({
         </div>
       </div>
       {side("b")}
+      {!result && (
+        <p className="hint">
+          {party
+            ? "Le score, c’est le nombre de voix. La majorité l’emporte."
+            : knockout
+              ? "Ici, seule la victoire compte : 2-1 ou 3-0, ta chanson passe au tour suivant."
+              : "Dans les deux cas, ta chanson gagne 3 points. Un 3-0 l’aide à passer devant en cas d’égalité dans le groupe."}
+        </p>
+      )}
     </section>
   );
 }

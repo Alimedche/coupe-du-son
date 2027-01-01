@@ -40,12 +40,12 @@ export default function Page() {
       <section className="panel">
         <h2>Voter seul</h2>
         <dl>
-          <dt>Gagne 2-1</dt>
-          <dd>Tu préfères un peu cette chanson.</dd>
-          <dt>Écrase 3-0</dt>
-          <dd>Tu la préfères largement.</dd>
-          <dt>Match nul 1-1</dt>
-          <dd>Tu n’arrives pas à choisir. Possible seulement dans les groupes.</dd>
+          <dt>Je préfère (2-1)</dt>
+          <dd>Elle gagne de peu.</dd>
+          <dt>J’adore (3-0)</dt>
+          <dd>Elle gagne largement.</dd>
+          <dt>J’hésite</dt>
+          <dd>Match nul 1-1 dans les groupes, tirs au but en phase finale.</dd>
         </dl>
         <p>
           Dans les deux premiers cas, ta chanson gagne. Le score sert à départager deux chansons qui
